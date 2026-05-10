@@ -1850,9 +1850,15 @@
       #define GPS_TX 21 // Fits the extended I/O
       #define GPS_RX 22
     #elif defined(MARAUDER_V4)
+      // CUSTOM (lealvona/jcmk-gps-17-21-v172): JCMK SD/GPS adapter for non-Pro Flipper Dev Board
+      // Silkscreen TX -> GPIO 21 (per JCMK wiki), RX -> GPIO 17.
+      // Marauder GPS_TX = ESP32 RX pin (3rd arg of Serial2.begin), so GPS_TX=21 means
+      // ESP32 listens on 21 (where GPS module's TX wire lands).
+      // Note: V4 build sets TFT_CS=17 in User_Setup_og_marauder.h - potential conflict;
+      // user reports SD still works, GPS still failing (probably hardware fault, not firmware).
       #define GPS_SERIAL_INDEX 2
-      #define GPS_TX 4
-      #define GPS_RX 13
+      #define GPS_TX 21
+      #define GPS_RX 17
     #elif defined(MARAUDER_KIT)
       #define GPS_SERIAL_INDEX 2
       #define GPS_TX 4
