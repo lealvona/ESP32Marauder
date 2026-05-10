@@ -2545,9 +2545,16 @@
       #define GPS_TX 21 // Fits the extended I/O
       #define GPS_RX 22
     #elif defined(MARAUDER_V4)
+      // CUSTOM (lealvona/jcmk-gps-17-21): JCMK SD/GPS adapter for non-Pro Flipper Dev Board
+      // wires GPS module's TX -> ESP32 GPIO 21 and GPS module's RX -> ESP32 GPIO 17.
+      // Marauder's GPS_TX macro = ESP32 RX pin (the pin where GPS module's TX wire lands).
+      // Marauder's GPS_RX macro = ESP32 TX pin (the pin where GPS module's RX wire lands).
+      // Original V4 values were GPS_TX=4, GPS_RX=13 (those GPIOs are not broken out
+      // on this hardware revision). SD pins (CS=12, default VSPI) unchanged so the
+      // dev board's hardwired SD slot still works.
       #define GPS_SERIAL_INDEX 2
-      #define GPS_TX 4
-      #define GPS_RX 13
+      #define GPS_TX 21
+      #define GPS_RX 17
     #elif defined(MARAUDER_KIT)
       #define GPS_SERIAL_INDEX 2
       #define GPS_TX 4
