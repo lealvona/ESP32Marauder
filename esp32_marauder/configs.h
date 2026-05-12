@@ -429,7 +429,7 @@
     #define HAS_SD
     #define USE_SD
     //#define HAS_TEMP_SENSOR
-    //#define HAS_GPS
+    #define HAS_GPS    // lealvona/lddb-gps-21-22: GPS extension on pins 21 (TX) / 22 (RX)
     #define HAS_NIMBLE_2
     #define HAS_IDF_3
   #endif
@@ -2556,6 +2556,13 @@
       #define GPS_SERIAL_INDEX 2
       #define GPS_TX 21
       #define GPS_RX 17
+    #elif defined(ESP32_LDDB)
+      // lealvona/lddb-gps-21-22: JCMK GPS extension wired with GPS module's TX -> ESP32 GPIO 21
+      // and GPS module's RX -> ESP32 GPIO 22 (rewired from default DBP wiring to avoid the
+      // NeoPixel on GPIO 17). Same UART2 setup as MARAUDER_MINI / MARAUDER_V7.
+      #define GPS_SERIAL_INDEX 2
+      #define GPS_TX 21
+      #define GPS_RX 22
     #elif defined(MARAUDER_MINI)
       #define GPS_SERIAL_INDEX 2
       #define GPS_TX 21
